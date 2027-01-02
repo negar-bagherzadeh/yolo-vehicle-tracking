@@ -6,18 +6,18 @@ the frame — per class (cars, trucks, buses, motorcycles).
 
 ## Status
 
-Early scaffold, built in small daily steps:
+Built in small daily steps:
 
 - ✅ Project structure, CLI argument parsing (`src/track.py`)
 - ✅ Line-crossing counting logic (`src/counter.py`), pure Python and
   covered by unit tests
-- ⏳ YOLO inference + tracking loop wiring (next step)
-- ⏳ Annotated output video / demo GIF
-- ⏳ Results on a real traffic clip
+- ✅ YOLO inference + tracking loop wired up: per-frame detection,
+  ByteTrack identities via ultralytics, centroids fed into the counter,
+  annotated output video written when `--output` is given
+- ⏳ Demo GIF and measured results on a real traffic clip (next step)
 
-No detection results are claimed yet — the detector has not been run as
-part of this repository so far. Numbers will be added here only once they
-are measured on a real clip.
+No detection results are claimed yet — numbers will be added here only
+once they are measured on a real clip.
 
 ## Problem
 
@@ -47,9 +47,9 @@ model, weights, or a video.
 ## Roadmap
 
 - [x] Scaffold: structure, CLI skeleton, counting logic + tests
-- [ ] Wire the inference loop: `model.track(..., persist=True)`, feed
+- [x] Wire the inference loop: `model.track(..., persist=True)`, feed
       centroids into the counter
-- [ ] Draw boxes, track IDs, counting line and per-class counts;
+- [x] Draw boxes, track IDs, counting line and per-class counts;
       write annotated output video
 - [ ] Run on a short public traffic clip; add a demo GIF and measured
       counts to this README
@@ -65,7 +65,7 @@ pip install pytest
 python -m pytest
 ```
 
-## How to run the tracker (once wired up)
+## How to run the tracker
 
 ```bash
 pip install -r requirements.txt
@@ -83,7 +83,7 @@ by ultralytics on first use and are not committed to this repository
 ```
 src/
   counter.py   # LineCrossingCounter: pure-Python counting logic
-  track.py     # CLI entry point (argparse; inference loop is next)
+  track.py     # CLI entry point: YOLO detection + tracking loop
 tests/
   test_counter.py
 ```
